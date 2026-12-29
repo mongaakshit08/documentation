@@ -17,22 +17,39 @@ localization:
      - Technical name
      - Description
    * - :guilabel:`Egypt - Accounting`
-     - ``l10n_eg``
+     - `l10n_eg`
      - Default :ref:`fiscal localization package <fiscal_localizations/packages>`
    * - :guilabel:`Egyptian E-invoice Integration`
-     - ``l10n_eg_edi_eta``
+     - `l10n_eg_edi_eta`
      - :ref:`Egyptian Tax Authority (ETA) e-invoicing integration <egypt/e-invoicing>`
+
+Additionally, the following modules are available but must be manually :ref:`installed
+<general/install>`.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Name
+     - Technical name
+     - Description
+   * - :guilabel:`Egypt E-Invoicing`
+     - `l10n_eg_edi_eta`
+     - Integration with the ETA portal to send and sign invoices to the tax authorities.
+   * - :guilabel:`Egypt E-Receipts (POS)`
+     - `l10n_eg_edi_pos`
+     - Submission of POS sales receipts to the ETA and printing of ETA-compliant receipts.
+   * - :guilabel:`Egypt - Internet of Things`
+     - `l10n_eg_iot`
+     - Integration module of hardware devices with Odoo.
 
 .. _egypt/e-invoicing:
 
 Egyptian e-invoicing
 ====================
 
-Odoo is compliant with the **Egyptian Tax Authority (ETA) e-invoicing** requirements.
-
-.. important::
-   Egyptian e-invoicing is available from Odoo 15.0. If needed, :doc:`upgrade
-   </administration/upgrade>` your database.
+.. note::
+   The :guilabel:`Egypt - E-Invoicing` (`l10n_eg_edi_eta`) must be installed for e-invoicing with
+   Odoo.
 
 .. seealso::
    - `Video: Egypt E-invoicing <https://www.youtube.com/watch?v=NXuBPLR4pVw>`_
@@ -40,8 +57,52 @@ Odoo is compliant with the **Egyptian Tax Authority (ETA) e-invoicing** requirem
 
 .. _egypt/e-invoicing-eta-portal:
 
-Register Odoo on your ETA portal
---------------------------------
+ETA registration
+----------------
+
+To obtain the API credentials for the integration with Odoo, first register your database on the ETA
+portal:
+
+#. Log into the `ETA portal <https://invoicing.eta.gov.eg>`_ for production databases.
+
+   .. tip::
+      Log into the `pre-production portal <profile.preprod.eta.gov.eg>`_ for testing purposes.
+
+#. Select :guilabel:`View Taxpayer Profile` in the user menu.
+#. In the :guilabel:`Reprensentatives` section, click :guilabel:`Register ERP`.
+#. In the :guilabel:`Add ERP System` form, enter `Odoo`, select a :guilabel:`Client Secret`
+   expiration, and click :guilabel:`Register`.
+#. Copy and *store* the :guilabel:`Client ID`, :guilabel:`Client Secret 1`, and :guilabel:`Client
+   Secret 2`. The portal **does not display them again** once the window is closed.
+
+.. note::
+   - Credentials for both production and pre-production portals are obtained through the ETA and
+     must be requested for access.
+   - If the secrets were not saved, click the three dots next to the ERP entry under
+     :guilabel:`Representatives`, select :guilabel:`Regenerate Secrets`, and update the credentials
+     in Odoo.
+
+Configuration
+-------------
+
+To connect the Odoo database to the ETA portal, go to :menuselection:`Accounting --> Configuration
+--> Settings` and scroll to the :guilabel:`Egypt E-Invoicing (ETA)` section. Then, select an
+:guilabel:`API mode`:
+
+- :guilabel:`Demo`:
+- :guilabel:`Pre-production (Testing)`: connects using the pre-production environment credentials
+  (:guilabel:`Client ID` and :guilabel:`Secret Key`) :ref:`obtained from the ETA
+  <egypt/e-invoicing-eta-portal>`.
+- :guilabel:`Production (Live)`: connects using the production environment credentials
+  (:guilabel:`Client ID` and :guilabel:`Secret Key`) :ref:`obtained from the ETA
+  <egypt/e-invoicing-eta-portal>`.
+
+
+
+
+
+
+Click :guilabel:`Save` when done.
 
 You must register your Odoo ERP system on your ETA portal to get your API credentials. You need
 these codes to :ref:`configure your Odoo Accounting app <egypt/e-invoicing-configuration>`.
@@ -53,7 +114,7 @@ Access your company profile on the ETA portal by clicking on :guilabel:`View Tax
    :alt: Clicking on "View Taxpayer Profile" on an ETA invoicing portal
 
 Next, go to the :guilabel:`Representatives` section and then click on :guilabel:`Register ERP`.
-Fill out the :guilabel:`ERP Name` (e.g., ``Odoo``) and leave the other fields empty.
+Fill out the :guilabel:`ERP Name` (e.g., `Odoo`) and leave the other fields empty.
 
 .. image:: egypt/add-erp-system.png
    :align: center
